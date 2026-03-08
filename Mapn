@@ -1,0 +1,1406 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armata Română | Arfleniu Brașov RP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            background: #0a0a0a;
+        }
+
+        /* Background cu imagine armată */
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)),
+                        url('https://images.unsplash.com/photo-1534643960519-11ad79bc19df?w=1920') center/cover fixed;
+            min-height: 100vh;
+        }
+
+        .page-bg {
+            background: linear-gradient(rgba(10, 10, 10, 0.95), rgba(10, 10, 10, 0.9)),
+                        url('https://images.unsplash.com/photo-1579912437766-7896df6d3cd3?w=1920') center/cover fixed;
+        }
+
+        /* Header */
+        header {
+            background: rgba(20, 20, 20, 0.95);
+            padding: 15px 0;
+            border-bottom: 3px solid #d4af37;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #0a0a0a;
+            border: 2px solid #fff;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: #d4af37;
+            font-weight: 900;
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Navigation */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 5px;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover, nav a.active {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            color: #d4af37;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .hero-content h1 i {
+            margin-right: 15px;
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            color: #ccc;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #0a0a0a;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+        }
+
+        .btn-secondary:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: rgba(20, 20, 20, 0.9);
+            padding: 40px 20px;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #d4af37;
+            font-weight: 900;
+        }
+
+        .stat-item p {
+            color: #888;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+
+        .section-title p {
+            color: #888;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+        }
+
+        /* GRADE SECTION */
+        .grade-category {
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-left: 5px solid;
+            backdrop-filter: blur(10px);
+        }
+
+        .grade-category.soldati { border-color: #27ae60; }
+        .grade-category.subofiteri { border-color: #3498db; }
+        .grade-category.ofiteri-inferiori { border-color: #9b59b6; }
+        .grade-category.ofiteri-superiori { border-color: #e74c3c; }
+        .grade-category.generali { border-color: #d4af37; }
+
+        .grade-category h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #444;
+        }
+
+        .grade-category.soldati h3 { color: #27ae60; }
+        .grade-category.subofiteri h3 { color: #3498db; }
+        .grade-category.ofiteri-inferiori h3 { color: #9b59b6; }
+        .grade-category.ofiteri-superiori h3 { color: #e74c3c; }
+        .grade-category.generali h3 { color: #d4af37; }
+
+        .grades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .grade-card {
+            background: linear-gradient(145deg, #252525, #1a1a1a);
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+        }
+
+        .grade-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .grade-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #333, #222);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 3px solid;
+        }
+
+        .soldati .grade-icon { border-color: #27ae60; color: #27ae60; }
+        .subofiteri .grade-icon { border-color: #3498db; color: #3498db; }
+        .ofiteri-inferiori .grade-icon { border-color: #9b59b6; color: #9b59b6; }
+        .ofiteri-superiori .grade-icon { border-color: #e74c3c; color: #e74c3c; }
+        .generali .grade-icon { border-color: #d4af37; color: #d4af37; }
+
+        .grade-card h4 {
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .grade-card p {
+            color: #777;
+            font-size: 0.8rem;
+        }
+
+        /* DIVIZII SECTION */
+        .divizii-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .divizie-card {
+            background: linear-gradient(145deg, #1e1e1e, #151515);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+        }
+
+        .divizie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-color: #d4af37;
+        }
+
+        .divizie-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .divizie-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, #1e1e1e);
+        }
+
+        .divizie-img.politie-militara {
+            background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800');
+        }
+
+        .divizie-img.forte-speciale {
+            background-image: url('https://images.unsplash.com/photo-1580894894513-541e068a3e2b?w=800');
+        }
+
+        .divizie-img.medici {
+            background-image: url('https://images.unsplash.com/photo-1551076805-e1869033e561?w=800');
+        }
+
+        .divizie-img.piloti {
+            background-image:Iată site-ul complet cu **Grade, Divizii (Poliția Militară, Forțe Speciale, Medici, Piloți)** și **Informații**:
+
+```html
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armata Română | Arfleniu Brașov RP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #ffffff;
+            min-height: 100vh;
+            background: #0a0a0a;
+        }
+
+        /* Background cu imagine armată */
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)),
+                        url('https://images.unsplash.com/photo-1534643960519-11ad79bc19df?w=1920') center/cover fixed;
+            min-height: 100vh;
+        }
+
+        .page-bg {
+            background: linear-gradient(rgba(10, 10, 10, 0.95), rgba(10, 10, 10, 0.9)),
+                        url('https://images.unsplash.com/photo-1579912437766-7896df6d3cd3?w=1920') center/cover fixed;
+        }
+
+        /* Header */
+        header {
+            background: rgba(20, 20, 20, 0.95);
+            padding: 15px 0;
+            border-bottom: 3px solid #d4af37;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #0a0a0a;
+            border: 2px solid #fff;
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: #d4af37;
+            font-weight: 900;
+        }
+
+        .logo-text span {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        /* Navigation */
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 5px;
+        }
+
+        nav a {
+            color: #ddd;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover, nav a.active {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            color: #d4af37;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .hero-content h1 i {
+            margin-right: 15px;
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            color: #ccc;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #0a0a0a;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+        }
+
+        .btn-secondary:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: rgba(20, 20, 20, 0.9);
+            padding: 40px 20px;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #d4af37;
+            font-weight: 900;
+        }
+
+        .stat-item p {
+            color: #888;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-weight: 900;
+        }
+
+        .section-title p {
+            color: #888;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+        }
+
+        /* GRADE SECTION */
+        .grade-category {
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border-left: 5px solid;
+            backdrop-filter: blur(10px);
+        }
+
+        .grade-category.soldati { border-color: #27ae60; }
+        .grade-category.subofiteri { border-color: #3498db; }
+        .grade-category.ofiteri-inferiori { border-color: #9b59b6; }
+        .grade-category.ofiteri-superiori { border-color: #e74c3c; }
+        .grade-category.generali { border-color: #d4af37; }
+
+        .grade-category h3 {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #444;
+        }
+
+        .grade-category.soldati h3 { color: #27ae60; }
+        .grade-category.subofiteri h3 { color: #3498db; }
+        .grade-category.ofiteri-inferiori h3 { color: #9b59b6; }
+        .grade-category.ofiteri-superiori h3 { color: #e74c3c; }
+        .grade-category.generali h3 { color: #d4af37; }
+
+        .grades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .grade-card {
+            background: linear-gradient(145deg, #252525, #1a1a1a);
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+        }
+
+        .grade-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .grade-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 15px;
+            background: linear-gradient(135deg, #333, #222);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            border: 3px solid;
+        }
+
+        .soldati .grade-icon { border-color: #27ae60; color: #27ae60; }
+        .subofiteri .grade-icon { border-color: #3498db; color: #3498db; }
+        .ofiteri-inferiori .grade-icon { border-color: #9b59b6; color: #9b59b6; }
+        .ofiteri-superiori .grade-icon { border-color: #e74c3c; color: #e74c3c; }
+        .generali .grade-icon { border-color: #d4af37; color: #d4af37; }
+
+        .grade-card h4 {
+            font-size: 1rem;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .grade-card p {
+            color: #777;
+            font-size: 0.8rem;
+        }
+
+        /* DIVIZII SECTION */
+        .divizii-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .divizie-card {
+            background: linear-gradient(145deg, #1e1e1e, #151515);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+        }
+
+        .divizie-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border-color: #d4af37;
+        }
+
+        .divizie-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .divizie-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, #1e1e1e);
+        }
+
+        .divizie-img.politie-militara {
+            background-image: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800');
+        }
+
+        .divizie-img.forte-speciale {
+            background-image: url('https://images.unsplash.com/photo-1580894894513-541e068a3e2b?w=800');
+        }
+
+        .divizie-img.medici {
+            background-image: url('https://images.unsplash.com/photo-1551076805-e1869033e561?w=800');
+        }
+
+        .divizie-img.piloti {
+            background-image: url('https://images.unsplash.com/photo-1559050030-94de8f7a48a8?w=800');
+        }
+
+        .divizie-content {
+            padding: 25px;
+        }
+
+        .divizie-content h4 {
+            font-size: 1.5rem;
+            color: #d4af37;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .divizie-content p {
+            color: #999;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .divizie-info {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .divizie-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(212, 175, 55, 0.15);
+            color: #d4af37;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .divizie-tag.open {
+            background: rgba(39, 174, 96, 0.2);
+            color: #27ae60;
+        }
+
+        .divizie-tag.closed {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+
+        /* INFORMAȚII SECTION */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .info-card {
+            background: linear-gradient(145deg, #1e1e1e, #151515);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+        }
+
+        .info-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+        }
+
+        .info-card i {
+            font-size: 3rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .info-card h4 {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: #888;
+            line-height: 1.7;
+        }
+
+        /* Requirements List */
+        .requirements {
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 20px;
+            padding: 50px;
+            margin-top: 50px;
+        }
+
+        .requirements h3 {
+            font-size: 1.8rem;
+            color: #d4af37;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .req-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .req-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .req-item:hover {
+            background: rgba(212, 175, 55, 0.1);
+        }
+
+        .req-item i {
+            color: #27ae60;
+            font-size: 1.2rem;
+            min-width: 25px;
+        }
+
+        .req-item span {
+            color: #ccc;
+        }
+
+        /* Aplicare Section */
+        .aplica-container {
+            background: linear-gradient(145deg, #1e1e1e, #151515);
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            border: 2px solid #d4af37;
+        }
+
+        .aplica-container h3 {
+            font-size: 2rem;
+            color: #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .aplica-container p {
+            color: #999;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0a0a;
+            padding: 60px 20px 30px;
+            border-top: 3px solid #d4af37;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h4 {
+            color: #d4af37;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #888;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #d4af37;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: #1e1e1e;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #d4af37;
+            color: #0a0a0a;
+            transform: scale(1.1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+            color: #555;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .grade-category, .requirements, .aplica-container {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-container">
+                <div class="logo">AR</div>
+                <div class="logo-text">
+                    <h1>ARMATA ROMÂNĂ</h1>
+                    <span>Arfleniu Brașov RolePlay</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#acasa" class="active"><i class="fas fa-home"></i> Acasă</a></li>
+                    <li><a href="#grade"><i class="fas fa-medal"></i> Grade</a></li>
+                    <li><a href="#divizii"><i class="fas fa-users"></i> Divizii</a></li>
+                    <li><a href="#informatii"><i class="fas fa-info-circle"></i> Informații</a></li>
+                    <li><a href="#aplica"><i class="fas fa-file-alt"></i> Aplică</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <div class="hero-bg">
+        <section class="hero" id="acasa">
+            <div class="hero-content">
+                <h1><i class="fas fa-shield-alt"></i> ARMATA ROMÂNĂ</h1>
+                <p>Bine ai venit în cadrul forțelor armate ale României pe serverul Arfleniu Brașov. 
+                   Alătură-te unei echipe de elită și participă la cele mai intense misiuni RP!</p>
+                <div class="hero-buttons">
+                    <a href="#aplica" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Înrolează-te Acum
+                    </a>
+                    <a href="#informatii" class="btn btn-secondary">
+                        <i class="fas fa-book"></i> Află Mai Multe
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item">
+                <h3>150+</h3>
+                <p>Membri Activi</p>
+            </div>
+            <div class="stat-item">
+                <h3>4</h3>
+                <p>Divizii Militare</p>
+            </div>
+            <div class="stat-item">
+                <h3>15</h3>
+                <p>Grade Disponibile</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Server Activ</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page with background -->
+    <div class="page-bg">
+
+        <!-- GRADE SECTION -->
+        <section id="grade">
+            <div class="section-title">
+                <h2><i class="fas fa-medal"></i> GRADELE MILITARE</h2>
+                <p>Ierarhia completă a gradelor din Armata Română pe serverul nostru</p>
+            </div>
+
+            <!-- Soldați și Gradați -->
+            <div class="grade-category soldati">
+                <h3><i class="fas fa-user"></i> Soldați și Gradați</h3>
+                <div class="grades-grid">
+                    <div class="grade-card soldati">
+                        <div class="grade-icon"><i class="fas fa-circle"></i></div>
+                        <h4>Soldat</h4>
+                        <p>Grad de bază</p>
+                    </div>
+                    <div class="grade-card soldati">
+                        <div class="grade-icon"><i class="fas fa-chevron-up"></i></div>
+                        <h4>Fruntaș</h4>
+                        <p>1 săptămână activitate</p>
+                    </div>
+                    <div class="grade-card soldati">
+                        <div class="grade-icon"><i class="fas fa-angle-double-up"></i></div>
+                        <h4>Caporal</h4>
+                        <p>2 săptămâni activitate</p>
+                    </div>
+                    <div class="grade-card soldati">
+                        <div class="grade-icon"><i class="fas fa-chevron-up"></i><i class="fas fa-chevron-up"></i></div>
+                        <h4>Caporal Clasa I</h4>
+                        <p>3 săptămâni activitate</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subofițeri -->
+            <div class="grade-category subofiteri">
+                <h3><i class="fas fa-user-shield"></i> Subofițeri</h3>
+                <div class="grades-grid">
+                    <div class="grade-card subofiteri">
+                        <div class="grade-icon"><i class="fas fa-star"></i></div>
+                        <h4>Sergent</h4>
+                        <p>Grad de conducere</p>
+                    </div>
+                    <div class="grade-card subofiteri">
+                        <div class="grade-icon"><i class="fas fa-star"></i></div>
+                        <h4>Sergent Major</h4>
+                        <p>Experiență dovedită</p>
+                    </div>
+                    <div class="grade-card subofiteri">
+                        <div class="grade-icon"><i class="fas fa-star-half-alt"></i></div>
+                        <h4>Plutonier</h4>
+                        <p>Responsabilități sporite</p>
+                    </div>
+                    <div class="grade-card subofiteri">
+                        <div class="grade-icon"><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>Plutonier Major</h4>
+                        <p>Coordonare echipă</p>
+                    </div>
+                    <div class="grade-card subofiteri">
+                        <div class="grade-icon"><i class="fas fa-crown"></i></div>
+                        <h4>Plutonier Adjutant</h4>
+                        <p>Cel mai înalt subofițer</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ofițeri Inferiori -->
+            <div class="grade-category ofiteri-inferiori">
+                <h3><i class="fas fa-user-tie"></i> Ofițeri Inferiori</h3>
+                <div class="grades-grid">
+                    <div class="grade-card ofiteri-inferiori">
+                        <div class="grade-icon"><i class="fas fa-star"></i></div>
+                        <h4>Sublocotenent</h4>
+                        <p>Primul grad de ofițer</p>
+                    </div>
+                    <div class="grade-card ofiteri-inferiori">
+                        <div class="grade-icon"><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>Locotenent</h4>
+                        <p>Comandant de pluton</p>
+                    </div>
+                    <div class="grade-card ofiteri-inferiori">
+                        <div class="grade-icon"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>Căpitan</h4>
+                        <p>Comandant de companie</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ofițeri Superiori -->
+            <div class="grade-category ofiteri-superiori">
+                <h3><i class="fas fa-user-cog"></i> Ofițeri Superiori</h3>
+                <div class="grades-grid">
+                    <div class="grade-card ofiteri-superiori">
+                        <div class="grade-icon"><i class="fas fa-star"></i></div>
+                        <h4>Maior</h4>
+                        <p>Ofițer superior</p>
+                    </div>
+                    <div class="grade-card ofiteri-superiori">
+                        <div class="grade-icon"><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>Locotenent Colonel</h4>
+                        <p>Comandant adjunct</p>
+                    </div>
+                    <div class="grade-card ofiteri-superiori">
+                        <div class="grade-icon"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>Colonel</h4>
+                        <p>Comandant de regiment</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generali -->
+            <div class="grade-category generali">
+                <h3><i class="fas fa-crown"></i> Generali</h3>
+                <div class="grades-grid">
+                    <div class="grade-card generali">
+                        <div class="grade-icon"><i class="fas fa-star"></i></div>
+                        <h4>General de Brigadă</h4>
+                        <p>Conducere superioară</p>
+                    </div>
+                    <div class="grade-card generali">
+                        <div class="grade-icon"><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>General Maior</h4>
+                        <p>Comandant de divizie</p>
+                    </div>
+                    <div class="grade-card generali">
+                        <div class="grade-icon"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <h4>General Locotenent</h4>
+                        <p>Comandant de corp</p>
+                    </div>
+                    <div class="grade-card generali">
+                        <div class="grade-icon"><i class="fas fa-crown"></i></div>
+                        <h4>General</h4>
+                        <p>Comandant suprem</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIVIZII SECTION -->
+        <section id="divizii">
+            <div class="section-title">
+                <h2><i class="fas fa-users"></i> DIVIZIILE ARMATEI</h2>
+                <p>Alege divizia care ți se potrivește și alătură-te echipei</p>
+            </div>
+
+            <div class="divizii-grid">
+                <!-- Poliția Militară -->
+                <div class="divizie-card">
+                    <div class="divizie-img politie-militara"></div>
+                    <div class="divizie-content">
+                        <h4><i class="fas fa-gavel"></i> Poliția Militară</h4>
+                        <p>Poliția Militară asigură ordinea și disciplina în cadrul unităților militare. 
+                           Membrii PM sunt responsabili pentru aplicarea regulamentelor, investigarea incidentelor 
+                           și protejarea personalului și echipamentelor armatei.</p>
+                        <div class="divizie-info">
+                            <span class="divizie-tag"><i class="fas fa-users"></i> 25 membri</span>
+                            <span class="divizie-tag open"><i class="fas fa-door-open"></i> Recrutări deschise</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Forțe Speciale -->
+                <div class="divizie-card">
+                    <div class="divizie-img forte-speciale"></div>
+                    <div class="divizie-content">
+                        <h4><i class="fas fa-crosshairs"></i> Forțe Speciale</h4>
+                        <p>Forțele Speciale reprezintă elita armatei, antrenate pentru misiuni de înaltă 
+                           intensitate. Aceștia execută operațiuni tactice, intervenții în situații de criză 
+                           și misiuni de recunoaștere în teritorii ostile.</p>
+                        <div class="divizie-info">
+                            <span class="divizie-tag"><i class="fas fa-users"></i> 15 membri</span>
+                            <span class="divizie-tag closed"><i class="fas fa-lock"></i> Selecție strictă</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medici -->
+                <div class="divizie-card">
+                    <div class="divizie-img medici"></div>
+                    <div class="divizie-content">
+                        <h4><i class="fas fa-medkit"></i> Corpul Medical</h4>
+                        <p>Corpul Medical militar oferă asistență medicală de urgență pe câmpul de luptă 
+                           și în bazele militare. Medicii militari salvează vieți, oferă prim ajutor și 
+                           asigură evacuarea răniților în siguranță.</p>
+                        <div class="divizie-info">
+                            <span class="divizie-tag"><i class="fas fa-users"></i> 20 membri</span>
+                            <span class="divizie-tag open"><i class="fas fa-door-open"></i> Recrutări deschise</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Piloți -->
+                <div class="divizie-card">
+                    <div class="divizie-img piloti"></div>
+                    <div class="divizie-content">
+                        <h4><i class="fas fa-fighter-jet"></i> Aviația Militară</h4>
+                        <p>Piloții militari operează avioane și elicoptere pentru misiuni de transport, 
+                           recunoaștere și suport aerian. Aceștia reprezintă ochii armatei din cer și 
+                           oferă sprijin crucial trupelor terestre.</p>
+                        <div class="divizie-info">
+                            <span class="divizie-tag"><i class="fas fa-users"></i> 10 membri</span>
+                            <span class="divizie-tag closed"><i class="fas fa-lock"></i> Licență necesară</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFORMATII SECTION -->
+        <section id="informatii">
+            <div class="section-title">
+                <h2><i class="fas fa-info-circle"></i> INFORMAȚII</h2>
+                <p>Tot ce trebuie să știi despre Armata Română pe Arfleniu Brașov</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>Program Activitate</h4>
+                    <p>Activitățile armatei se desfășoară zilnic. Participarea la antrenamente și 
+                       misiuni este obligatorie pentru avansare în grad.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h4>Instruire</h4>
+                    <p>Fiecare recrut trece printr-un program de instruire complet care include 
+                       tactici de luptă, proceduri radio și lucru în echipă.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-trophy"></i>
+                    <h4>Avansare</h4>
+                    <p>Avansarea în grad se face pe baza activității, loialității și performanței 
+                       în misiuni. Fiecare grad vine cu responsabilități noi.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-handshake"></i>
+                    <h4>Comunitate</h4>
+                    <p>Facem parte dintr-o comunitate unită. Respectul, camaraderia și sprijinul 
+                       reciproc sunt valorile care ne definesc.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Echipament</h4>
+                    <p>Membrii armatei primesc echipament militar complet: uniformă, armament, 
+                       vehicule și acces la baza militară.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-bullhorn"></i>
+                    <h4>Comunicare</h4>
+                    <p>Comunicarea se realizează prin Discord oficial și radio în joc. Prezența 
+                       pe Discord este obligatorie pentru toți membrii.</p>
+                </div>
+            </div>
+
+            <!-- Cerințe -->
+            <div class="requirements">
+                <h3><i class="fas fa-clipboard-list"></i> Cerințe pentru Înrolare</h3>
+                <div class="req-grid">
+                    <div class="req-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Minimum 16 ani vârstă reală</span>
+                    </div>
+                    <div class="req-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Microfon funcțional obligatoriu</span>
+                    </div>
+                    <div class="req-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Minim 50 ore pe server</span>
+                    </div>
+                    <div class="req-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Fără warn-uri sau ban-uri active</span>
+                    </div>
+                    <div class="req-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Cunoștințe bune de RolePlay</span>
+                    </div>
+                    <div class="req-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Cont Discord activ</span>
+                    </div>
+                    <div class="req-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Disponibilitate minimum 3 ore/zi</span>
+                    </div>
+                    <div class="req-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Atitudine matură și serioasă</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- APLICA SECTION -->
+        <section id="aplica">
+            <div class="section-title">
+                <h2><i class="fas fa-file-alt"></i> APLICĂ ACUM</h2>
+                <p>Vrei să faci parte din Armata Română? Completează aplicația!</p>
+            </div>
+
+            <div class="aplica-container">
+                <h3><i class="fas fa-user-plus"></i> Înrolează-te în Armata Română!</h3>
+                <p>Ești gata să îți servești țara? Alătură-te celei mai prestigioase facțiuni de pe 
+                   serverul Arfleniu Brașov. Completează aplicația pe Discord și începe-ți cariera militară!</p>
+                <a href="https://discord.gg/arfleniubrasov" class="btn btn-primary" target="_blank">
+                    <i class="fab fa-discord"></i> Aplică pe Discord
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4><i class="fas fa-shield-alt"></i> Armata Română</h4>
+                <p>Facțiunea oficială a Armatei Române pe serverul Arfleniu Brașov RolePlay. 
+                   Suntem dedicați să oferim cea mai bună experiență RP militară.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Link-uri Rapide</h4>
+                <a href="#acasa"><i class="fas fa-angle-right"></i> Acasă</a>
+                <a href="#grade"><i class="fas fa-angle-right"></i> Grade</a>
+                <a href="#divizii"><i class="fas fa-angle-right"></i> Divizii</a>
+                <a href="#informatii"><i class="fas fa-angle-right"></i> Informații</a>
+                <a href="#aplica"><i class="fas fa-angle-right"></i> Aplică</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p><i class="fab fa-discord"></i> Discord: Arfleniu Brașov</p>
+                <p><i class="fas fa-gamepad"></i> Server: Arfleniu Brașov RP</p>
+                <p><i class="fas fa-envelope"></i> contact@arfleniu.ro</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Armata Română | Arfleniu Brașov RolePlay. Toate drepturile rezervate.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
